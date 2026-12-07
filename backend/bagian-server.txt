@@ -1,0 +1,100 @@
+
+require("dotenv").config();
+
+const express = require("express");
+const path = require("path");
+const cors = require("cors");
+const mysql = require("mysql2");
+const session = require("express-session");
+const MySQLStore = require("express-mysql-session")(session);
+const bcrypt = require("bcryptjs");
+const createViolationRouter = require("./violation-router");
+
+const app = express();
+const PORT = 3000;
+
+// Check required configuration
+if (
+    !process.env.ADMIN_USERNAME ||
+    !process.env.ADMIN_PASSWORD_HASH ||
+    !process.env.SESSION_SECRET
+) {
+    console.error("Admin configuration is incomplete. Check your .env file.");
+    process.exit(1);
+}
+
+// MySQL connection
+const db = mysql.createConnection({
+    host: "localhost",
+    user: "root",
+    password: "",
+    database: "public_wifi"
+});
+
+// MySQL session storage
+const sessionStore = new MySQLStore({
+    host: "localhost",
+    port: 3306,
+    user: "root",
+    password: "",
+    database: "public_wifi",
+    clearExpired: true,
+    checkExpirationInterval: 15 * 60 * 1000,
+    expiration: 30 * 60 * 1000,
+    createDatabaseTable: true
+});
+
+// Middleware
+app.use(cors({
+    origin: true,
+    credentials: true
+}));
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+app.use(session({
+    name: "connect.sid",
+    secret: process.env.SESSION_SECRET,
+    store: sessionStore,
+    resave: false,
+    saveUninitialized: false,
+    rolling: true,
+    cookie: {
+        httpOnly: true,
+        sameSite: "strict",
+        secure: false,
+        maxAge: 30 * 60 * 1000
+    }
+}));
+
+// Database connection
+db.connect((err) => {
+    if (err) {
+        console.error("Database connection failed:", err.message);
+        return;
+    }
+
+    console.log("Database connected successfully!");
+
+    // Create Wi-Fi rules table
+    const createRulesTable = `
+        CREATE TABLE IF NOT EXISTS wifi_rules (
+            id INT PRIMARY KEY,
+            wifi_start TIME NOT NULL,
+            wifi_end TIME NOT NULL,
+            max_duration INT NOT NULL,
+            usage_rules TEXT NOT NULL,
+            rules_enabled BOOLEAN NOT NULL DEFAULT TRUE,
+            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                ON UPDATE CURRENT_TIMESTAMP
+        )
+    `;
+
+    db.query(createRulesTable, (tableError) => {
+        if (tableError) {
+            console.error("Failed to create Wi-Fi rules table:", tableError.message);
+            return;
+        }
+
+        const insertDefault = `

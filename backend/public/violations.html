@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Violation Records | Public Wi-Fi</title>
+    <link rel="stylesheet" href="violations.css">
+</head>
+<body>
+
+    <div class="dashboard">
+
+        <header class="header">
+            <div>
+                <h1>Public Wi-Fi</h1>
+                <p>Admin Dashboard</p>
+            </div>
+
+            <div class="header-actions">
+                <button id="refreshButton">Refresh Data</button>
+                <button id="logoutButton">Logout</button>
+            </div>
+        </header>
+
+        <nav class="navigation">
+            <a href="admin.html">Dashboard</a>
+            <a href="wifi-rules.html">Wi-Fi Access Rules</a>
+            <a href="wifi-rules-history.html">Rules History</a>
+            <a href="violations.html" class="active">Violation Records</a>
+        </nav>
+
+        <main>
+
+            <section class="welcome">
+                <h2>Violation Records</h2>
+                <p>Record and manage visitor violations.</p>
+            </section>
+
+            <section class="content-section">
+
+                <div class="form-container">
+                    <h2>Add Violation Record</h2>
+
+                    <form id="violationForm">
+
+                        <div class="form-group">
+                            <label for="userId">Visitor Device</label>
+                            <select id="userId" required>
+                                <option value="">Loading devices...</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="violationType">Violation Type</label>
+                            <select id="violationType" required>
+                                <option value="">Select violation type</option>
+                                <option value="Accessing prohibited website">Accessing prohibited website</option>
+                                <option value="Accessing prohibited content">Accessing prohibited content</option>
+                                <option value="Exceeding usage limit">Exceeding usage limit</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description">Violation Description</label>
+                            <textarea
+                                id="description"
+                                rows="4"
+                                maxlength="1000"
+                                placeholder="Enter violation details..."
+                                required
+                            ></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="actionTaken">Action Taken</label>
+                            <select id="actionTaken" required>
+                                <option value="">Select action</option>
+                                <option value="Warning">Warning</option>
+                                <option value="Blocked">Blocked</option>
+                                <option value="No action">No action</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" id="saveButton">
+                            Save Violation
+                        </button>
+
+                        <p id="formMessage" role="status"></p>
+
+                    </form>
+                </div>
+
+                <div class="table-container">
+                    <h2>Violation History</h2>
+
+                    <p id="message" role="status"></p>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Visitor Name</th>
+                                <th>Device Name</th>
+                                <th>Violation Type</th>
+                                <th>Description</th>
+                                <th>Action Taken</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="violationTableBody">
+                            <tr>
+                                <td colspan="7">Loading data...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer>
+            Public Wi-Fi Access Management
+        </footer>
+
+    </div>
+
+    <script src="violations.js"></script>
+
+</body>
+</html>

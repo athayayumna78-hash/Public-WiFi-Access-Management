@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Public Wi-Fi</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <div class="dashboard">
+
+        <header class="header">
+            <div>
+                <h1>Public Wi-Fi</h1>
+                <p>Admin Dashboard</p>
+            </div>
+
+            <div class="header-actions">
+                <button id="refreshButton">Refresh Data</button>
+                <button id="logoutButton">Logout</button>
+            </div>
+        </header>
+
+        <main>
+
+            <section class="welcome">
+                <h2>Welcome, Administrator!</h2>
+                <p>Manage devices connected to the public Wi-Fi hotspot.</p>
+            </section>
+
+            <section class="stats">
+                <div class="stat-card">
+                    <h3>Total Devices</h3>
+                    <p id="totalDevices">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Pending</h3>
+                    <p id="pendingDevices">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Approved</h3>
+                    <p id="approvedDevices">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Rejected</h3>
+                    <p id="rejectedDevices">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Blocked</h3>
+                    <p id="blockedDevices">0</p>
+                </div>
+            </section>
+
+            <section class="table-section">
+
+                <div class="navigation">
+                    <a href="admin.html" class="active">Dashboard</a>
+                    <a href="wifi-rules.html">Wi-Fi Access Rules</a>
+                    <a href="wifi-rules-history.html">Rules History</a>
+                    <a href="violations.html">Violation Records</a>
+                </div>
+
+                <h2>Hotspot Users</h2>
+
+                <p>
+                    Devices detected from the Windows Mobile Hotspot network.
+                </p>
+
+                <p id="hotspotMessage"></p>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>IP Address</th>
+                                <th>MAC Address</th>
+                                <th>Neighbor State</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="hotspotTableBody">
+                            <tr>
+                                <td colspan="5">Loading hotspot users...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>
+                    Note: Detected entries are based on the Windows
+                    network neighbor table and may not represent
+                    currently active connections.
+                </p>
+
+            </section>
+
+        </main>
+
+        <footer>
+            Public Wi-Fi Access Management
+        </footer>
+
+    </div>
+
+    <script src="admin.js"></script>
+
+</body>
+</html>

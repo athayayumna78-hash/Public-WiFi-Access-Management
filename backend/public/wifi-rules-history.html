@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wi-Fi Rules History | Public Wi-Fi</title>
+    <link rel="stylesheet" href="wifi-rules-history.css">
+</head>
+<body>
+
+    <div class="dashboard">
+
+        <header class="header">
+            <div>
+                <h1>Public Wi-Fi</h1>
+                <p>Admin Dashboard</p>
+            </div>
+
+            <button id="logoutButton">Logout</button>
+        </header>
+
+        <nav class="navigation">
+            <a href="admin.html">Dashboard</a>
+            <a href="wifi-rules.html">Wi-Fi Access Rules</a>
+            <a href="wifi-rules-history.html" class="active">Rules History</a>
+            <a href="violations.html">Violation Records</a>
+        </nav>
+
+        <main>
+
+            <section class="heading">
+                <h2>Wi-Fi Rules History</h2>
+                <p>Daftar riwayat perubahan aturan penggunaan Wi-Fi.</p>
+            </section>
+
+            <div id="historyMessage"></div>
+
+            <section class="history-card">
+
+                <div class="card-header">
+                    <h3>Change Records</h3>
+                    <button id="refreshButton">Refresh</button>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Wi-Fi Start</th>
+                                <th>Wi-Fi End</th>
+                                <th>Max Duration</th>
+                                <th>Status</th>
+                                <th>Rules</th>
+                                <th>Changed At</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="historyTable">
+                            <tr>
+                                <td colspan="7">Loading history...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <a href="wifi-rules.html" class="back-link">
+                Back to Wi-Fi Rules
+            </a>
+
+        </main>
+
+        <footer>
+            Public Wi-Fi Access Management
+        </footer>
+
+    </div>
+
+    <script src="wifi-rules-history.js"></script>
+
+</body>
+</html>

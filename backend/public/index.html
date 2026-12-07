@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Public Wi-Fi | Access Management</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #eaf2ff, #f5f7fb);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: white;
+            padding: 45px;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            color: #1e3a8a;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-top: 8px;
+            font-size: 14px;
+        }
+
+        .welcome {
+            margin: 35px 0 30px;
+        }
+
+        .welcome h2 {
+            color: #1e293b;
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #64748b;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+            margin-top: 25px;
+        }
+
+        .card {
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 30px 22px;
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.07);
+        }
+
+        .card h3 {
+            color: #1e3a8a;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+            min-height: 45px;
+            margin-bottom: 22px;
+        }
+
+        .btn {
+            display: block;
+            text-decoration: none;
+            background: #2563eb;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        .admin-btn {
+            background: #0f172a;
+        }
+
+        .admin-btn:hover {
+            background: #334155;
+        }
+
+        footer {
+            margin-top: 35px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 28px 20px;
+            }
+
+            .options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="logo">📶</div>
+
+        <h1>Public Wi-Fi</h1>
+        <p class="subtitle">Access Management System</p>
+
+        <div class="welcome">
+            <h2>Welcome to Public Wi-Fi</h2>
+            <p>
+                Welcome! Choose your access below to continue
+                using the Public Wi-Fi Access Management System.
+            </p>
+        </div>
+
+        <div class="options">
+
+            <div class="card">
+                <h3>Guest Access</h3>
+                <p>
+                    Register your device and request access
+                    to the guest Wi-Fi network.
+                </p>
+                <a href="/register.html" class="btn">
+                    Continue as User
+                </a>
+            </div>
+
+            <div class="card">
+                <h3>Administrator</h3>
+                <p>
+                    Manage registered devices and monitor
+                    public Wi-Fi access requests.
+                </p>
+                <a href="/login.html" class="btn admin-btn">
+                    Admin Login
+                </a>
+            </div>
+
+        </div>
+
+        <footer>
+            Public Wi-Fi Access Management System
+        </footer>
+
+    </div>
+
+</body>
+</html>

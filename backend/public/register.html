@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Public Wi-Fi | Device Registration</title>
+    <link rel="stylesheet" href="register.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="card">
+            <div class="wifi-icon">📶</div>
+
+            <h1>Public Wi-Fi</h1>
+            <p class="subtitle">Device Registration</p>
+
+            <p class="description">
+                Please register your device to request
+                access to the guest Wi-Fi network.
+            </p>
+
+            <form id="registrationForm">
+
+                <div class="form-group">
+                    <label for="visitorName">Visitor Name</label>
+                    <input
+                        type="text"
+                        id="visitorName"
+                        placeholder="Enter your full name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="deviceName">Device Name</label>
+                    <input
+                        type="text"
+                        id="deviceName"
+                        placeholder="Example: Samsung Galaxy A15"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="macAddress">MAC Address (Optional)</label>
+                    <input
+                        type="text"
+                        id="macAddress"
+                        placeholder="Example: AA:BB:CC:DD:EE:FF"
+                    >
+                    <small>
+                        Optional for this registration simulation.
+                    </small>
+                </div>
+
+                <button type="submit" id="submitButton">
+                    Register Device
+                </button>
+
+            </form>
+
+            <div id="message"></div>
+
+            <p class="footer">
+                Public Wi-Fi Access Management
+            </p>
+        </div>
+    </div>
+
+    <script src="register.js"></script>
+</body>
+</html>

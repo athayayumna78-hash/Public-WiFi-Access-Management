@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Public Wi-Fi Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <h2>WiFi Admin</h2>
+
+            <nav>
+                <a href="#dashboard" class="active" data-page="dashboard">
+                    Dashboard
+                </a>
+
+                <a href="#requests" data-page="requests">
+                    Device Requests
+                </a>
+
+                <a href="#approved" data-page="approved">
+                    Approved Devices
+                </a>
+
+                <a href="#settings" data-page="settings">
+                    Settings
+                </a>
+            </nav>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <header>
+                <h1 id="pageTitle">Dashboard</h1>
+                <p>Public Wi-Fi Access Management</p>
+            </header>
+
+            <!-- STATISTICS -->
+            <section class="stats" id="statsSection">
+
+                <div class="stat-card">
+                    <h3>Total Devices</h3>
+                    <p id="totalDevices">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Approved</h3>
+                    <p id="approvedDevices">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Pending</h3>
+                    <p id="pendingDevices">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Rejected</h3>
+                    <p id="rejectedDevices">0</p>
+                </div>
+
+            </section>
+
+            <!-- DEVICE TABLE -->
+            <section class="device-section" id="deviceSection">
+
+                <h2 id="tableTitle">Device Registration</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Device Name</th>
+                            <th>MAC Address</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="deviceTable"></tbody>
+                </table>
+
+            </section>
+
+            <!-- SETTINGS -->
+            <section class="device-section" id="settingsSection" hidden>
+
+                <h2>System Settings</h2>
+
+                <p>
+                    Public Wi-Fi Access Management Settings
+                </p>
+
+                <p style="margin-top: 20px;">
+                    System Name: Public Wi-Fi Management
+                </p>
+
+                <p style="margin-top: 12px;">
+                    Access Method: MAC Address Registration
+                </p>
+
+                <p style="margin-top: 12px;">
+                    System Status: Active (Demo)
+                </p>
+
+                <p style="margin-top: 12px;">
+                    Version: 1.0
+                </p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
